@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="jumbotron">
+    <h1 class="display-4">Добро пожаловать в Дневник путешествий!</h1>
+    <p class="lead">Делитесь своими приключениями и вдохновляйтесь историями других путешественников.</p>
+    <hr class="my-4">
+    {% if g.user %}
+    <a class="btn btn-primary btn-lg" href="{{ url_for('add_trip') }}">Записать новое путешествие</a>
+    <a class="btn btn-secondary btn-lg" href="{{ url_for('trips') }}">Смотреть все поездки</a>
+    {% else %}
+    <a class="btn btn-success btn-lg" href="{{ url_for('register') }}">Присоединиться</a>
+    <a class="btn btn-outline-primary btn-lg" href="{{ url_for('login') }}">Войти</a>
+    {% endif %}
+</div>
+{% endblock %}

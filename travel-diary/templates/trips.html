@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>🌎 Все путешествия</h2>
+<div class="row">
+    {% for trip in trips %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            {% if trip.image_filename %}
+            <img src="{{ url_for('static', filename='uploads/' + trip.image_filename) }}" class="card-img-top" style="height:200px; object-fit:cover;" alt="Фото">
+            {% else %}
+            <div class="card-img-top bg-secondary text-white d-flex align-items-center justify-content-center" style="height:200px;">Нет фото</div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ trip.title }}</h5>
+                <p class="card-text text-muted">Автор: {{ trip.username }}</p>
+                <p class="card-text">{{ trip.description|truncate(100) }}</p>
+                {% if trip.cost %}<p><strong>💰</strong> {{ trip.cost }} USD</p>{% endif %}
+                {% if trip.latitude and trip.longitude %}
+                <p><strong>📍</strong> {{ trip.latitude }}, {{ trip.longitude }}</p>
+                {% endif %}
+                {% if trip.heritage %}<p><strong>🏛️</strong> {{ trip.heritage }}</p>{% endif %}
+                {% if trip.places_to_visit %}<p><strong>🗺️</strong> {{ trip.places_to_visit }}</p>{% endif %}
+                <div class="d-flex justify-content-between small">
+                    <span>Безопасность: {{ trip.safety_rating or '—' }}</span>
+                    <span>Населённость: {{ trip.crowdedness_rating or '—' }}</span>
+                    <span>Растительность: {{ trip.vegetation_rating or '—' }}</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <small class="text-muted">{{ trip.created_at }}</small>
+                {% if g.user and g.user.id == trip.user_id %}
+                <div class="mt-2">
+                    <a href="{{ url_for('edit_trip', trip_id=trip.id) }}" class="btn btn-sm btn-outline-primary">Редактировать</a>
+                    <form method="post" action="{{ url_for('delete_trip', trip_id=trip.id) }}" style="display:inline;" onsubmit="return confirm('Удалить эту запись?')">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12"><p>Пока нет ни одной записи. Будьте первым!</p></div>
+    {% endfor %}
+</div>
+{% endblock %}
